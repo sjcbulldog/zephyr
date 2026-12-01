@@ -34,6 +34,11 @@ enabled `infineon,airoc-wifi` node has a supported bus parent. It selects the
 Ethernet layer, Wi-Fi management and native networking. The parent controller
 and its clocks, pinctrl and GPIO controllers must also be enabled.
 
+`CONFIG_WIFI_AIROC_NATIVE` selects this driver and is the default.
+Set `CONFIG_WIFI_AIROC_WHD=y` instead to use the WHD-based driver. The
+driver-specific options and firmware configuration differ between the two.
+The CYW43 GPIO driver requires WHD and is unavailable with the native driver.
+
 Select the chip and module with the existing `AIROC_PART` and module Kconfig
 choices. For example, a CYW55513 PSE84 SOM uses:
 

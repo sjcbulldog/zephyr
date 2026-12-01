@@ -1,0 +1,106 @@
+# Copyright (c) 2025
+# SPDX-License-Identifier: Apache-2.0
+
+config WIFI_AIROC_BUS_SDIO
+	def_bool $(dt_compat_on_bus,$(DT_COMPAT_INFINEON_AIROC_WIFI),sd)
+	select SDHC
+	select SDIO_STACK
+
+config WIFI_AIROC_BUS_SPI
+	def_bool $(dt_compat_on_bus,$(DT_COMPAT_INFINEON_AIROC_WIFI),spi)
+	select SPI
+
+config WIFI_AIROC_THREAD_STACK_SIZE
+	int "Driver thread stack size"
+	default 4096
+	help
+	  Stack of the single driver thread that services SDIO interrupts,
+	  receives frames and transmits queued packets.
+
+config WIFI_AIROC_THREAD_PRIORITY
+	int "Driver thread priority"
+	default 5
+	help
+	  Cooperative priority of the driver thread.
+
+config WIFI_AIROC_TX_QUEUE_DEPTH
+	int "Packets queued per access category"
+	default 16
+	range 2 128
+	help
+	  Maximum packets waiting for firmware credit in each of the four
+	  access-category queues. Excess packets are dropped with a counter.
+
+config WIFI_AIROC_RX_BUF_SIZE
+	int "Maximum receive frame size in bytes"
+	default 1664
+	range 1600 8192
+	help
+	  Largest SDPCM frame accepted. Must cover SDPCM + BDC headers, an
+	  Ethernet frame, plus bus alignment padding. Larger frames are
+	  discarded and counted.
+
+config WIFI_AIROC_IOCTL_TIMEOUT_MS
+	int "Control (ioctl/iovar) timeout"
+	default 5000
+
+config WIFI_AIROC_JOIN_TIMEOUT_MS
+	int "Association timeout"
+	default 9000
+
+config WIFI_AIROC_AP
+	bool "Soft AP mode (untested on hardware)"
+
+config WIFI_AIROC_WPA3_SAE
+	bool "WPA3-SAE (firmware-resident supplicant)"
+	default y
+
+module = WIFI_AIROC
+module-str = AIROC Wi-Fi
+source "subsys/logging/Kconfig.template.log_config"
+
+# ---- Device selection -------------------------------------------------------
+# The board names the connectivity device with the same AIROC_PART and module
+# choices used by the Bluetooth driver, so one board setting drives both.
+# CMakeLists.txt maps the selection to the firmware, CLM and NVRAM files and
+# links only those into the image.
+
+config WIFI_AIROC_CUSTOM_BLOBS
+	bool "Custom device/module blobs"
+	help
+	  Supply your own firmware, CLM and NVRAM instead of the ones selected
+	  by the AIROC part and module. Set the three paths below.
+
+if WIFI_AIROC_CUSTOM_BLOBS
+
+config WIFI_AIROC_CUSTOM_FW_PATH
+	string "Path to firmware image"
+
+config WIFI_AIROC_CUSTOM_CLM_PATH
+	string "Path to CLM blob"
+
+config WIFI_AIROC_CUSTOM_NVRAM_PATH
+	string "Path to NVRAM text file"
+
+endif # WIFI_AIROC_CUSTOM_BLOBS
+
+config WIFI_AIROC_MFG_FIRMWARE
+	bool "Manufacturing-test firmware"
+	depends on !WIFI_AIROC_CUSTOM_BLOBS
+	help
+	  Link the manufacturing-test firmware and CLM instead of the production
+	  images. Never enable this for normal use.
+
+config WIFI_AIROC_CHIP_ID
+	int
+	default 43430 if CYW4343W
+	default 43439 if CYW43439
+	default 43012 if CYW43012
+	default 17267 if CYW4373
+	default 55500 if CYW55500
+	default 55560 if CYW55572
+	default 0
+	help
+	  Chip ID the selected part reports. The boot code refuses to download
+	  firmware when the detected chip differs. 0 disables the check (custom
+	  blobs).

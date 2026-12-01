@@ -4,6 +4,10 @@ Infineon AIROC Wi-Fi driver (native, SDIO and gSPI, Wi-Fi 5 and Wi-Fi 6)
 Native Zephyr driver for Infineon AIROC Wi-Fi devices. It does not use the WHD
 library. Source files keep the ``infsingle_`` prefix.
 
+``CONFIG_WIFI_AIROC_NATIVE`` selects this driver by default. Select
+``CONFIG_WIFI_AIROC_WHD`` to use the WHD-based driver instead.
+The CYW43 GPIO driver requires WHD and is not available with the native driver.
+
 See ``USERGUIDE.md`` for devicetree integration and the separate firmware
 offload extension API.
 

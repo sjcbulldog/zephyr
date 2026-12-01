@@ -5,9 +5,9 @@ config GPIO_CYW43
 	bool "Infineon CYW43 GPIO driver"
 	default y
 	depends on DT_HAS_INFINEON_CYW43_GPIO_ENABLED
-	depends on WIFI_AIROC
+	depends on WIFI_AIROC_WHD
 	help
-	  Enable GPIO driver for the Infineon CYW43 WiFi chip.
+	  Enable GPIO driver for the Infineon CYW43 WiFi chip using WHD.
 	  Exposes WL_GPIO0-2 as standard Zephyr GPIO pins.
 	  Pin 0 is the onboard LED on Pico W / Pico 2 W.
 

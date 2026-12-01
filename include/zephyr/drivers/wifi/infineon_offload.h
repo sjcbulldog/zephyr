@@ -27,7 +27,7 @@ extern "C" {
  * the caller and need only remain valid until the call returns. Integer values
  * use host byte order; IP addresses, MAC addresses and packet bytes use network
  * byte order. No address or DHCP synchronization with the network stack is
- * automatic. See drivers/wifi/infineon/USERGUIDE.md.
+ * automatic. See drivers/wifi/infineon/native/USERGUIDE.md.
  *
  * All int-returning functions return 0 on success, -EINVAL for invalid arguments,
  * -ENODEV for a non-Infineon device, -EAGAIN for an unready device,

@@ -4601,7 +4601,7 @@ This has been fixed in main for v4.5.0
 Infineon Airoc Wi-Fi driver leaks TX buffers on send failure, leading to permanent pool exhaustion
 
 The Infineon Airoc Wi-Fi driver's transmit callback ``airoc_mgmt_send()`` in
-``drivers/wifi/infineon/airoc_wifi.c`` allocates a ``net_buf`` from the fixed
+``drivers/wifi/infineon/whd/airoc_wifi.c`` allocates a ``net_buf`` from the fixed
 ``airoc_pool`` for every outbound packet. When ``whd_network_send_ethernet_data()``
 returns a synchronous failure, the underlying WHD library does not take ownership of the
 buffer, but the pre-fix driver returned ``-EIO`` without releasing it. Each failed
